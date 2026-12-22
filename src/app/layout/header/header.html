@@ -1,0 +1,11 @@
+<header class="header">
+  <a routerLink="/" class="brand" aria-label="Prapti Golakiya home">
+    <img [src]="site.logo" alt="" />
+    <span>Prapti Golakiya</span>
+  </a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/projects" routerLinkActive="active">Atelier</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+  </nav>
+</header>

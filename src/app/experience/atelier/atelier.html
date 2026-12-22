@@ -1,0 +1,46 @@
+<section class="atelier">
+  <ngt-canvas
+    class="canvas"
+    [camera]="{ position: [0, 2.1, 9.2], fov: 42 }"
+    [shadows]="true"
+    [dpr]="[1, 1.6]"
+    (pointerMissed)="experience.hoveredSlug.set(null)"
+  >
+    <app-atelier-scene *canvasContent />
+  </ngt-canvas>
+
+  <div class="overlay">
+    <div class="intro">
+      <p class="eyebrow">Projects</p>
+      <h1>Walk the atelier</h1>
+      <p>Move between rooms, then open a work.</p>
+    </div>
+
+    <div class="zones">
+      @for (zone of zones; track zone.id) {
+        <button
+          type="button"
+          [class.active]="experience.zone() === zone.id"
+          (click)="experience.setZone(zone.id)"
+        >
+          {{ zone.label }}
+        </button>
+      }
+      <button type="button" class="list-toggle" (click)="experience.listMode.set(true)">List view</button>
+    </div>
+
+    @if (hovered(); as project) {
+      <button type="button" class="hover-card" (click)="open(project.slug)">
+        <p class="eyebrow">{{ labels[project.category] }}</p>
+        <h2>{{ project.shortTitle }}</h2>
+        <p>{{ project.summary }}</p>
+      </button>
+    }
+
+    <div class="strip">
+      @for (project of zoneProjects(); track project.slug) {
+        <a [routerLink]="['/projects', project.slug]">{{ project.shortTitle }}</a>
+      }
+    </div>
+  </div>
+</section>

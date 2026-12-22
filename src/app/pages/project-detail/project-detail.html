@@ -1,0 +1,22 @@
+@if (project(); as item) {
+  <article class="page detail">
+    <a routerLink="/projects" class="back">Back to atelier</a>
+    <p class="eyebrow">{{ labels[item.category] }} · {{ item.year }}</p>
+    <h1>{{ item.title }}</h1>
+    @if (item.credit) {
+      <p class="credit">{{ item.credit }}</p>
+    }
+    <p class="description">{{ item.description }}</p>
+    <div class="gallery">
+      @for (image of item.gallery; track image) {
+        <img [src]="image" [alt]="item.title" />
+      }
+    </div>
+    <a class="next" [routerLink]="['/projects', next().slug]">Next: {{ next().shortTitle }}</a>
+  </article>
+} @else {
+  <section class="page">
+    <h1>Project not found</h1>
+    <a routerLink="/projects">Return to the atelier</a>
+  </section>
+}

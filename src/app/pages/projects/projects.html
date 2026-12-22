@@ -1,0 +1,32 @@
+@if (experience.useAtelier()) {
+  <app-atelier />
+} @else {
+  <section class="page list">
+    <p class="eyebrow">Projects</p>
+    <h1>The work, arranged by room.</h1>
+    @if (!experience.webgl() || experience.reducedMotion() || experience.compact()) {
+      <p class="note">A quieter list is shown for this screen or motion preference.</p>
+    } @else if (experience.listMode()) {
+      <button type="button" class="return-3d" (click)="experience.listMode.set(false)">
+        Return to the atelier
+      </button>
+    }
+    @for (category of categories; track category) {
+      <section class="group">
+        <h2>{{ labels[category] }}</h2>
+        <div class="grid">
+          @for (project of grouped(category); track project.slug) {
+            <a class="card" [routerLink]="['/projects', project.slug]">
+              <img [src]="project.cover" [alt]="project.title" />
+              <div>
+                <p class="eyebrow">{{ project.year }}</p>
+                <h3>{{ project.shortTitle }}</h3>
+                <p>{{ project.summary }}</p>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  </section>
+}

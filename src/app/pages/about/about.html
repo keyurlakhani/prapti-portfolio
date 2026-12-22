@@ -1,0 +1,20 @@
+<section class="page about">
+  <div class="portrait">
+    <img [src]="site.aboutPortrait" alt="Prapti Golakiya" />
+  </div>
+  <div>
+    <p class="eyebrow">About</p>
+    <h1>A designer working between cloth, culture, and image.</h1>
+    @for (paragraph of site.about; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+    <div class="contact">
+      <p class="eyebrow">Contact</p>
+      <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+      <div class="socials">
+        <a [href]="site.instagram" target="_blank" rel="noreferrer">Instagram</a>
+        <a [href]="site.linkedin" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>

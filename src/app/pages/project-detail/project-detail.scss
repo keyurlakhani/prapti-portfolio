@@ -1,0 +1,51 @@
+.back,
+.next {
+  display: inline-block;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  line-height: 0.92;
+  margin: 0.5rem 0 1rem;
+}
+
+.credit,
+.description {
+  color: var(--muted);
+  max-width: 42rem;
+  line-height: 1.7;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 62vh;
+  object-fit: cover;
+  background: #1a1613;
+}
+
+.gallery img:first-child {
+  grid-column: 1 / -1;
+  height: 78vh;
+}
+
+@media (max-width: 860px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img,
+  .gallery img:first-child {
+    height: 58vh;
+  }
+}
