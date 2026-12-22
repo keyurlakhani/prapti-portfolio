@@ -15,8 +15,9 @@
   [penumbra]="0.7"
   color="#ffd7a1"
 />
-<ngt-point-light [position]="[-3.1, 2.8, -8.6]" [intensity]="10" color="#f0c48a" />
-<ngt-point-light [position]="[3.1, 2.8, -8.6]" [intensity]="10" color="#f0c48a" />
+<ngt-point-light [position]="[-4.1, 2.8, -8.6]" [intensity]="10" color="#f0c48a" />
+<ngt-point-light [position]="[0, 2.9, -8.8]" [intensity]="12" color="#ffe0b0" />
+<ngt-point-light [position]="[4.1, 2.8, -8.6]" [intensity]="10" color="#f0c48a" />
 <ngt-point-light [position]="[-10.4, 2.7, -1.85]" [intensity]="11" color="#ffd7a1" />
 <ngt-point-light [position]="[10.4, 2.7, -1.85]" [intensity]="11" color="#ffd7a1" />
 
@@ -31,7 +32,7 @@
     (pointerout)="hoverRoom(null)"
     (click)="canEnterRooms() && enterRoom(door.id, $event)"
   >
-    <ngt-plane-geometry *args="[2.7, 3.4]" />
+    <ngt-plane-geometry *args="[2.45, 3.4]" />
     <ngt-mesh-basic-material
       [color]="isRoomHovered(door.id) ? '#e6c48a' : '#000000'"
       [transparent]="true"
@@ -43,6 +44,17 @@
 }
 
 @if (textures.value(); as maps) {
+  <ngt-group [position]="[0, 1.95, -12.12]">
+    <ngt-mesh [castShadow]="true">
+      <ngt-box-geometry *args="[1.92, 2.52, 0.08]" />
+      <ngt-mesh-standard-material color="#2a211b" [roughness]="0.55" />
+    </ngt-mesh>
+    <ngt-mesh [position]="[0, 0, 0.05]">
+      <ngt-plane-geometry *args="[1.72, 2.32]" />
+      <ngt-mesh-basic-material [map]="maps['about']" />
+    </ngt-mesh>
+  </ngt-group>
+
   @for (frame of frames(); track frame.project.slug) {
     <ngt-group [position]="frame.position" [rotation]="frame.rotation">
       <ngt-mesh [castShadow]="true">

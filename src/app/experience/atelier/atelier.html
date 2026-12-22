@@ -1,4 +1,4 @@
-<section class="atelier">
+<section class="atelier" (pointermove)="onPointerMove($event)">
   <ngt-canvas
     class="canvas"
     [camera]="{ position: [0, 1.72, 6.15], fov: 58 }"
@@ -13,7 +13,7 @@
     <div class="start">
       <p class="eyebrow">Prapti Golakiya presents</p>
       <h1>Walk the<br />atelier</h1>
-      <p class="lede">Four rooms. Point to a doorway, then step inside.</p>
+      <p class="lede">Move through the hall, look into a room, then step inside.</p>
       <button type="button" class="start-btn" (click)="start()">Start the experience</button>
       <button type="button" class="list-toggle" (click)="experience.listMode.set(true)">View as list</button>
     </div>
@@ -23,11 +23,15 @@
         @if (activeRoom(); as room) {
           <p class="eyebrow">{{ room.chapter }}</p>
           <h1>{{ labels[room.id] }}</h1>
-          <p>Hover a work, then open it.</p>
+          @if (room.id === 'about') {
+            <p>Move to either edge to enter another room.</p>
+          } @else {
+            <p>Hover a work, or move to the edge to change rooms.</p>
+          }
         } @else {
           <p class="eyebrow">The hall</p>
           <h1>Choose a room</h1>
-          <p>Point to a doorway and click to enter.</p>
+          <p>Look with the mouse, then linger on a doorway to enter.</p>
         }
       </div>
 
@@ -50,6 +54,16 @@
           <h2>{{ project.shortTitle }}</h2>
           <p>{{ project.summary }}</p>
         </button>
+      } @else if (experience.zone() === 'about') {
+        <aside class="about-card">
+          <p class="eyebrow">About</p>
+          <h2>Prapti Golakiya</h2>
+          <p>{{ site.about[0] }}</p>
+          <div class="about-links">
+            <a routerLink="/about">Full profile</a>
+            <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+          </div>
+        </aside>
       }
 
       <div class="strip">
@@ -57,6 +71,10 @@
           @for (room of rooms; track room.id) {
             <button type="button" (click)="enter(room.id)">{{ room.chapter }} {{ room.label }}</button>
           }
+        } @else if (experience.zone() === 'about') {
+          <a routerLink="/about">About page</a>
+          <a [href]="site.instagram" target="_blank" rel="noreferrer">Instagram</a>
+          <a [href]="site.linkedin" target="_blank" rel="noreferrer">LinkedIn</a>
         } @else {
           @for (project of roomProjects(); track project.slug) {
             <a [routerLink]="['/projects', project.slug]">{{ project.shortTitle }}</a>

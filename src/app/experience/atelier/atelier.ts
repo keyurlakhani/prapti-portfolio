@@ -1,8 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NgtCanvas } from 'angular-three/dom';
-import { CATEGORY_LABELS, PROJECTS, ProjectCategory, projectBySlug } from '../../data/projects';
-import { Experience } from '../../services/experience';
+import { PROJECTS, projectBySlug } from '../../data/projects';
+import { SITE } from '../../data/site';
+import { AtelierRoom, Experience, ROOM_LABELS } from '../../services/experience';
 import { ROOM_DOORS } from '../scene/atelier-layout';
 import { AtelierScene } from '../scene/atelier-scene';
 
@@ -16,8 +17,9 @@ export class Atelier {
   readonly experience = inject(Experience);
   private readonly router = inject(Router);
 
-  readonly labels = CATEGORY_LABELS;
+  readonly labels = ROOM_LABELS;
   readonly rooms = ROOM_DOORS;
+  readonly site = SITE;
 
   readonly hovered = computed(() => {
     const slug = this.experience.hoveredSlug();
@@ -36,8 +38,8 @@ export class Atelier {
 
   readonly roomProjects = computed(() => {
     const zone = this.experience.zone();
-    if (zone === 'hall') {
-      return PROJECTS;
+    if (zone === 'hall' || zone === 'about') {
+      return [];
     }
     return PROJECTS.filter((project) => project.category === zone);
   });
@@ -46,7 +48,7 @@ export class Atelier {
     this.experience.startExperience();
   }
 
-  enter(room: ProjectCategory): void {
+  enter(room: AtelierRoom): void {
     this.experience.enterRoom(room);
   }
 
@@ -56,5 +58,13 @@ export class Atelier {
 
   open(slug: string): void {
     void this.router.navigate(['/projects', slug]);
+  }
+
+  onPointerMove(event: PointerEvent): void {
+    const target = event.currentTarget as HTMLElement;
+    const rect = target.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    this.experience.setPointer(x, y);
   }
 }

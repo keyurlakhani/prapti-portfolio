@@ -1,7 +1,18 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { ProjectCategory } from '../data/projects';
 
-export type AtelierZone = 'hall' | ProjectCategory;
+export type AtelierRoom = ProjectCategory | 'about';
+export type AtelierZone = 'hall' | AtelierRoom;
+
+export const ROOM_CYCLE: AtelierRoom[] = ['fashion', 'forecasting', 'product', 'about', 'marketing'];
+
+export const ROOM_LABELS: Record<AtelierRoom, string> = {
+  fashion: 'Fashion Design',
+  marketing: 'Direct & Digital Marketing',
+  product: 'Product Development',
+  forecasting: 'Fashion Forecasting',
+  about: 'About Prapti',
+};
 
 @Injectable({ providedIn: 'root' })
 export class Experience {
@@ -9,7 +20,8 @@ export class Experience {
   readonly started = signal(this.readFlag('pg-atelier-started'));
   readonly zone = signal<AtelierZone>('hall');
   readonly hoveredSlug = signal<string | null>(null);
-  readonly hoveredRoom = signal<ProjectCategory | null>(null);
+  readonly hoveredRoom = signal<AtelierRoom | null>(null);
+  readonly pointer = signal({ x: 0, y: 0 });
   readonly listMode = signal(false);
 
   readonly reducedMotion = signal(this.detectReducedMotion());
@@ -33,7 +45,7 @@ export class Experience {
     this.writeFlag('pg-atelier-started');
   }
 
-  enterRoom(room: ProjectCategory): void {
+  enterRoom(room: AtelierRoom): void {
     this.zone.set(room);
     this.hoveredRoom.set(null);
     this.hoveredSlug.set(null);
@@ -51,6 +63,17 @@ export class Experience {
       return;
     }
     this.enterRoom(zone);
+  }
+
+  setPointer(x: number, y: number): void {
+    this.pointer.set({ x, y });
+  }
+
+  adjacentRoom(direction: -1 | 1): AtelierRoom {
+    const current = this.zone();
+    const index = current === 'hall' ? 0 : ROOM_CYCLE.indexOf(current);
+    const next = (index + direction + ROOM_CYCLE.length) % ROOM_CYCLE.length;
+    return ROOM_CYCLE[next];
   }
 
   refreshViewport(): void {

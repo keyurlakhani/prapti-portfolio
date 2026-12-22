@@ -1,6 +1,5 @@
 import * as THREE from 'three';
-import { ProjectCategory } from '../../data/projects';
-import { AtelierZone } from '../../services/experience';
+import { AtelierRoom, AtelierZone } from '../../services/experience';
 
 export interface CameraShot {
   position: THREE.Vector3;
@@ -8,7 +7,7 @@ export interface CameraShot {
 }
 
 export interface RoomDoor {
-  id: ProjectCategory;
+  id: AtelierRoom;
   chapter: string;
   label: string;
   position: [number, number, number];
@@ -20,26 +19,33 @@ export const ROOM_DOORS: RoomDoor[] = [
     id: 'fashion',
     chapter: 'Ch. I',
     label: 'Fashion',
-    position: [-2.55, 1.58, -4.16],
+    position: [-3.75, 1.58, -4.16],
+    rotation: [0, 0, 0],
+  },
+  {
+    id: 'about',
+    chapter: 'Ch. II',
+    label: 'About',
+    position: [0, 1.58, -4.16],
     rotation: [0, 0, 0],
   },
   {
     id: 'forecasting',
-    chapter: 'Ch. II',
+    chapter: 'Ch. III',
     label: 'Forecasting',
-    position: [2.55, 1.58, -4.16],
+    position: [3.75, 1.58, -4.16],
     rotation: [0, 0, 0],
   },
   {
     id: 'marketing',
-    chapter: 'Ch. III',
+    chapter: 'Ch. IV',
     label: 'Marketing',
     position: [-6.16, 1.58, -1.85],
     rotation: [0, Math.PI / 2, 0],
   },
   {
     id: 'product',
-    chapter: 'Ch. IV',
+    chapter: 'Ch. V',
     label: 'Product',
     position: [6.16, 1.58, -1.85],
     rotation: [0, -Math.PI / 2, 0],
@@ -52,12 +58,16 @@ export const CAMERA_SHOTS: Record<AtelierZone, CameraShot> = {
     lookAt: new THREE.Vector3(0, 1.48, -2.1),
   },
   fashion: {
-    position: new THREE.Vector3(-2.55, 1.62, -6.15),
-    lookAt: new THREE.Vector3(-3.15, 1.68, -12.05),
+    position: new THREE.Vector3(-3.75, 1.62, -6.2),
+    lookAt: new THREE.Vector3(-4.15, 1.68, -12.05),
+  },
+  about: {
+    position: new THREE.Vector3(0, 1.62, -6.15),
+    lookAt: new THREE.Vector3(0, 1.72, -12.05),
   },
   forecasting: {
-    position: new THREE.Vector3(2.55, 1.62, -6.15),
-    lookAt: new THREE.Vector3(3.15, 1.68, -12.05),
+    position: new THREE.Vector3(3.75, 1.62, -6.2),
+    lookAt: new THREE.Vector3(4.15, 1.68, -12.05),
   },
   marketing: {
     position: new THREE.Vector3(-8.15, 1.62, -1.85),
@@ -74,7 +84,7 @@ const HALL = {
   back: -4.2,
   front: 6.5,
   height: 4.45,
-  doorW: 2.35,
+  doorW: 2.2,
   doorH: 3.18,
 };
 
@@ -184,42 +194,39 @@ export function buildAtelierArchitecture(): THREE.Group {
   const plasterWarm = '#d4c2ad';
   const plasterCool = '#c3b09a';
   const fashionWall = '#d7c4ae';
+  const aboutWall = '#e0d0bc';
   const forecastWall = '#cfc0ae';
   const marketingWall = '#c8b49e';
   const productWall = '#d8c8b4';
 
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(32, 28),
-    material('#3a2a20', 0.84),
-  );
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 28), material('#3a2a20', 0.84));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   group.add(floor);
 
-  const ceiling = new THREE.Mesh(
-    new THREE.PlaneGeometry(32, 28),
-    material('#efe4d6', 1),
-  );
+  const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(32, 28), material('#efe4d6', 1));
   ceiling.position.y = HALL.height;
   ceiling.rotation.x = Math.PI / 2;
   group.add(ceiling);
 
   addBox(group, [5.4, 0.03, 3.6], [0, 0.02, 0.6], '#6b2f2a', 0.95);
 
-  addWallZ(group, HALL.back, -HALL.halfW, HALL.halfW, plaster, [-2.55, 2.55]);
+  addWallZ(group, HALL.back, -HALL.halfW, HALL.halfW, plaster, [-3.75, 0, 3.75]);
   addWallZ(group, HALL.front, -HALL.halfW, HALL.halfW, plasterWarm);
   addWallX(group, -HALL.halfW, HALL.back, HALL.front, plasterCool, [-1.85]);
   addWallX(group, HALL.halfW, HALL.back, HALL.front, plasterWarm, [-1.85]);
 
-  addWallZ(group, -12.35, -6.45, 0.12, fashionWall);
+  addWallZ(group, -12.35, -6.45, -1.78, fashionWall);
   addWallX(group, -6.45, -12.35, HALL.back, fashionWall);
-  addWallX(group, 0.12, -12.35, HALL.back, fashionWall);
-  addWallZ(group, HALL.back, -6.45, -6.2, fashionWall);
-  addWallZ(group, HALL.back, -0.12, 0.12, fashionWall);
+  addWallX(group, -1.78, -12.35, HALL.back, fashionWall);
 
-  addWallZ(group, -12.35, -0.12, 6.45, forecastWall);
+  addWallZ(group, -12.35, -1.62, 1.62, aboutWall);
+  addWallX(group, -1.62, -12.35, HALL.back, aboutWall);
+  addWallX(group, 1.62, -12.35, HALL.back, aboutWall);
+
+  addWallZ(group, -12.35, 1.78, 6.45, forecastWall);
   addWallX(group, 6.45, -12.35, HALL.back, forecastWall);
-  addWallX(group, -0.12, -12.35, HALL.back, forecastWall);
+  addWallX(group, 1.78, -12.35, HALL.back, forecastWall);
 
   addWallX(group, -14.15, -5.55, 1.85, marketingWall);
   addWallZ(group, -5.55, -14.15, -HALL.halfW, marketingWall);
@@ -229,15 +236,17 @@ export function buildAtelierArchitecture(): THREE.Group {
   addWallZ(group, -5.55, HALL.halfW, 14.15, productWall);
   addWallZ(group, 1.85, HALL.halfW, 14.15, productWall);
 
-  addDoorFrame(group, [-2.55, 0, HALL.back], 0);
-  addDoorFrame(group, [2.55, 0, HALL.back], 0);
+  addDoorFrame(group, [-3.75, 0, HALL.back], 0);
+  addDoorFrame(group, [0, 0, HALL.back], 0);
+  addDoorFrame(group, [3.75, 0, HALL.back], 0);
   addDoorFrame(group, [-HALL.halfW, 0, -1.85], Math.PI / 2);
   addDoorFrame(group, [HALL.halfW, 0, -1.85], Math.PI / 2);
 
-  addBox(group, [1.8, 0.08, 0.7], [-3.15, 0.78, -10.4], '#4a3428', 0.7);
-  addBox(group, [1.8, 0.78, 0.7], [-3.15, 0.39, -10.4], '#4a3428', 0.7);
-  addBox(group, [1.5, 0.08, 0.62], [3.2, 0.74, -10.35], '#5a4030', 0.68);
-  addBox(group, [1.5, 0.74, 0.62], [3.2, 0.37, -10.35], '#5a4030', 0.68);
+  addBox(group, [1.5, 0.08, 0.62], [-4.15, 0.74, -10.35], '#4a3428', 0.7);
+  addBox(group, [1.5, 0.74, 0.62], [-4.15, 0.37, -10.35], '#4a3428', 0.7);
+  addBox(group, [1.35, 0.08, 0.58], [4.15, 0.74, -10.35], '#5a4030', 0.68);
+  addBox(group, [1.35, 0.74, 0.58], [4.15, 0.37, -10.35], '#5a4030', 0.68);
+  addBox(group, [1.1, 0.42, 0.42], [0, 0.21, -10.55], '#6a4a38', 0.62);
   addBox(group, [0.7, 0.9, 1.6], [-12.3, 0.45, -1.85], '#4a3428', 0.7);
   addBox(group, [0.85, 1.05, 0.85], [12.35, 0.52, -1.85], '#d9c3a4', 0.42);
 

@@ -147,6 +147,42 @@
   margin: 0;
 }
 
+.about-card {
+  pointer-events: auto;
+  position: absolute;
+  left: 4vw;
+  bottom: 5.5rem;
+  width: min(28rem, 84vw);
+  background: rgba(12, 11, 10, 0.8);
+  border: 1px solid var(--line);
+  padding: 1rem 1.1rem;
+}
+
+.about-card h2 {
+  font-size: 2rem;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.about-card p:last-of-type {
+  color: var(--muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: var(--gold);
+}
+
 .strip {
   display: flex;
   gap: 0.5rem;
