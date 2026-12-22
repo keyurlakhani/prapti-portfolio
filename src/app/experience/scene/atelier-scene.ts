@@ -66,6 +66,8 @@ export class AtelierScene {
         Object.values(maps).forEach((texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.anisotropy = 8;
+          texture.flipY = false;
+          texture.needsUpdate = true;
         });
       },
     },
@@ -241,16 +243,16 @@ export class AtelierScene {
     const fashion = projectsByRoom('fashion').map((project, index) => ({
       project,
       room: 'fashion' as const,
-      position: [-6.05 + index * 1.05, 1.82, -12.12] as [number, number, number],
+      position: [-5.85 + index * 0.8, 2.18, -12.12] as [number, number, number],
       rotation: [0, 0, 0] as [number, number, number],
-      size: [0.9, 1.28] as [number, number],
+      size: [0.68, 0.96] as [number, number],
     }));
     const marketing = projectsByRoom('marketing').map((project, index) => ({
       project,
       room: 'marketing' as const,
-      position: [1.15 + index * 1.15, 1.84, -12.12] as [number, number, number],
+      position: [1.55 + index * 0.96, 2.2, -12.12] as [number, number, number],
       rotation: [0, 0, 0] as [number, number, number],
-      size: [0.98, 1.38] as [number, number],
+      size: [0.8, 1.12] as [number, number],
     }));
     return [...fashion, ...marketing];
   }

@@ -37,12 +37,12 @@ export const CAMERA_SHOTS: Record<AtelierZone, CameraShot> = {
     lookAt: new THREE.Vector3(0, 1.48, -2.1),
   },
   fashion: {
-    position: new THREE.Vector3(-2.55, 1.62, -6.15),
-    lookAt: new THREE.Vector3(-3.35, 1.68, -12.05),
+    position: new THREE.Vector3(-2.5, 1.88, -5.2),
+    lookAt: new THREE.Vector3(-2.5, 1.52, -12.05),
   },
   marketing: {
-    position: new THREE.Vector3(2.55, 1.62, -6.15),
-    lookAt: new THREE.Vector3(3.35, 1.68, -12.05),
+    position: new THREE.Vector3(3.8, 1.88, -5.2),
+    lookAt: new THREE.Vector3(3.8, 1.52, -12.05),
   },
 };
 

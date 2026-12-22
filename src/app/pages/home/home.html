@@ -1,13 +1,42 @@
 <section class="home">
-  <div class="home-portrait">
-    <img [src]="site.portrait" alt="Portrait of Prapti Golakiya" />
+  <div class="hero">
+    <div class="hero-portrait">
+      <img [src]="site.aboutPortrait" alt="Portrait of Prapti Golakiya" />
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Fashion designer · FIT New York</p>
+      <h1>hi, i’m<br />Prapti</h1>
+      <p class="lede">
+        Collections, campaigns, and forecasts, arranged as a walk through the atelier.
+      </p>
+      <a routerLink="/projects" class="enter">Enter the rooms</a>
+    </div>
   </div>
-  <div class="home-copy">
-    <p class="eyebrow">Fashion designer · FIT New York</p>
-    <h1>Prapti<br />Golakiya</h1>
-    <p class="lede">
-      Collections, campaigns, and forecasts arranged as a walk through the atelier.
+
+  <div class="story">
+    <p class="story-line">
+      hi, i’m
+      <img [src]="site.aboutPortrait" alt="" />
+      Prapti, a fashion designer in New York
+      <img src="assets/projects/dysmorphism/cover.jpg" alt="" />
+      who makes collections, campaigns, and forecasts.
+      I studied at FIT
+      <img src="assets/projects/the-aftertaste/cover.jpg" alt="" />
+      after growing up in India, and my work has been shown at Dubai Fashion Week
+      <img src="assets/projects/metadrip/cover.jpg" alt="" />
+      and featured in ELLE India.
     </p>
-    <a routerLink="/projects" class="enter">Start the experience</a>
+  </div>
+
+  <div class="rooms-gate">
+    <p class="eyebrow">The atelier</p>
+    <h2>Two rooms. Fashion on the left, marketing on the right.</h2>
+    <p>
+      Walk the hall, look around, and step into a room when you are ready.
+    </p>
+    <div class="intro-actions">
+      <a routerLink="/projects" class="enter">Walk the atelier</a>
+      <a routerLink="/about" class="ghost">About Prapti</a>
+    </div>
   </div>
 </section>

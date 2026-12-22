@@ -21,7 +21,7 @@ export class Atelier implements OnInit, OnDestroy {
   readonly rooms = ROOM_DOORS;
   readonly camera = computed(() => ({
     position: [0, 1.72, 6.15] as [number, number, number],
-    fov: this.experience.compact() ? 74 : 58,
+    fov: this.experience.compact() ? 74 : 64,
   }));
   readonly dpr = computed((): [number, number] => (this.experience.compact() ? [1, 1.2] : [1, 1.6]));
   readonly shadows = computed(() => !this.experience.compact());
