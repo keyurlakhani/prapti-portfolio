@@ -1,8 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NgtCanvas } from 'angular-three/dom';
-import { CATEGORY_LABELS, PROJECTS, projectBySlug } from '../../data/projects';
-import { AtelierZone, Experience } from '../../services/experience';
+import { CATEGORY_LABELS, PROJECTS, ProjectCategory, projectBySlug } from '../../data/projects';
+import { Experience } from '../../services/experience';
+import { ROOM_DOORS } from '../scene/atelier-layout';
 import { AtelierScene } from '../scene/atelier-scene';
 
 @Component({
@@ -16,26 +17,42 @@ export class Atelier {
   private readonly router = inject(Router);
 
   readonly labels = CATEGORY_LABELS;
-  readonly zones: { id: AtelierZone; label: string }[] = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'fashion', label: 'Fashion' },
-    { id: 'marketing', label: 'Marketing' },
-    { id: 'product', label: 'Product' },
-    { id: 'forecasting', label: 'Forecasting' },
-  ];
+  readonly rooms = ROOM_DOORS;
 
   readonly hovered = computed(() => {
     const slug = this.experience.hoveredSlug();
     return slug ? projectBySlug(slug) : undefined;
   });
 
-  readonly zoneProjects = computed(() => {
+  readonly hoveredRoom = computed(() => {
+    const room = this.experience.hoveredRoom();
+    return room ? this.rooms.find((item) => item.id === room) : undefined;
+  });
+
+  readonly activeRoom = computed(() => {
     const zone = this.experience.zone();
-    if (zone === 'overview') {
+    return zone === 'hall' ? undefined : this.rooms.find((item) => item.id === zone);
+  });
+
+  readonly roomProjects = computed(() => {
+    const zone = this.experience.zone();
+    if (zone === 'hall') {
       return PROJECTS;
     }
     return PROJECTS.filter((project) => project.category === zone);
   });
+
+  start(): void {
+    this.experience.startExperience();
+  }
+
+  enter(room: ProjectCategory): void {
+    this.experience.enterRoom(room);
+  }
+
+  backToHall(): void {
+    this.experience.returnToHall();
+  }
 
   open(slug: string): void {
     void this.router.navigate(['/projects', slug]);

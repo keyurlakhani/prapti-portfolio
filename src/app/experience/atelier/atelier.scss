@@ -13,6 +13,68 @@
   height: 100%;
 }
 
+.start {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  text-align: center;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at center, rgba(18, 14, 11, 0.28), rgba(12, 11, 10, 0.78)),
+    linear-gradient(to bottom, rgba(12, 11, 10, 0.35), rgba(12, 11, 10, 0.72));
+}
+
+.start h1 {
+  font-size: clamp(3.4rem, 8vw, 6.6rem);
+  line-height: 0.88;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 24rem;
+}
+
+.start-btn,
+.list-toggle,
+.zones button,
+.strip button,
+.strip a,
+.hover-card {
+  pointer-events: auto;
+}
+
+.start-btn {
+  margin-top: 0.8rem;
+  border: 1px solid var(--gold);
+  background: rgba(12, 11, 10, 0.45);
+  color: var(--gold);
+  padding: 0.9rem 1.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  background: var(--gold);
+  color: #1a140c;
+}
+
+.start .list-toggle {
+  margin-top: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
 .overlay {
   pointer-events: none;
   position: absolute;
@@ -23,21 +85,13 @@
 }
 
 .intro h1 {
-  font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
   margin: 0.3rem 0;
-  max-width: 14rem;
+  max-width: 12rem;
 }
 
 .intro p:last-child {
   color: var(--muted);
-}
-
-.zones,
-.strip,
-.hover-card,
-.list-toggle,
-.zones button {
-  pointer-events: auto;
 }
 
 .zones {
@@ -51,7 +105,8 @@
 }
 
 .zones button,
-.strip a {
+.strip a,
+.strip button {
   border: 1px solid var(--line);
   background: rgba(12, 11, 10, 0.55);
   color: var(--ink);
@@ -62,9 +117,9 @@
   cursor: pointer;
 }
 
-.zones button.active,
 .zones button:hover,
-.strip a:hover {
+.strip a:hover,
+.strip button:hover {
   border-color: var(--gold);
   color: var(--gold);
 }

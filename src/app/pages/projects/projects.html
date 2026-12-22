@@ -5,7 +5,7 @@
     <p class="eyebrow">Projects</p>
     <h1>The work, arranged by room.</h1>
     @if (!experience.webgl() || experience.reducedMotion() || experience.compact()) {
-      <p class="note">A quieter list is shown for this screen or motion preference.</p>
+      <p class="note">A quieter list is shown for this screen or motion preference. Open this page on a larger screen to start the experience and enter the rooms.</p>
     } @else if (experience.listMode()) {
       <button type="button" class="return-3d" (click)="experience.listMode.set(false)">
         Return to the atelier

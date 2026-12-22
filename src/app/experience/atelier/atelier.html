@@ -1,46 +1,68 @@
 <section class="atelier">
   <ngt-canvas
     class="canvas"
-    [camera]="{ position: [0, 2.1, 9.2], fov: 42 }"
+    [camera]="{ position: [0, 1.72, 6.15], fov: 58 }"
     [shadows]="true"
     [dpr]="[1, 1.6]"
-    (pointerMissed)="experience.hoveredSlug.set(null)"
+    (pointerMissed)="experience.hoveredSlug.set(null); experience.hoveredRoom.set(null)"
   >
     <app-atelier-scene *canvasContent />
   </ngt-canvas>
 
-  <div class="overlay">
-    <div class="intro">
-      <p class="eyebrow">Projects</p>
-      <h1>Walk the atelier</h1>
-      <p>Move between rooms, then open a work.</p>
+  @if (!experience.started()) {
+    <div class="start">
+      <p class="eyebrow">Prapti Golakiya presents</p>
+      <h1>Walk the<br />atelier</h1>
+      <p class="lede">Four rooms. Point to a doorway, then step inside.</p>
+      <button type="button" class="start-btn" (click)="start()">Start the experience</button>
+      <button type="button" class="list-toggle" (click)="experience.listMode.set(true)">View as list</button>
     </div>
+  } @else {
+    <div class="overlay">
+      <div class="intro">
+        @if (activeRoom(); as room) {
+          <p class="eyebrow">{{ room.chapter }}</p>
+          <h1>{{ labels[room.id] }}</h1>
+          <p>Hover a work, then open it.</p>
+        } @else {
+          <p class="eyebrow">The hall</p>
+          <h1>Choose a room</h1>
+          <p>Point to a doorway and click to enter.</p>
+        }
+      </div>
 
-    <div class="zones">
-      @for (zone of zones; track zone.id) {
-        <button
-          type="button"
-          [class.active]="experience.zone() === zone.id"
-          (click)="experience.setZone(zone.id)"
-        >
-          {{ zone.label }}
+      <div class="zones">
+        @if (experience.zone() !== 'hall') {
+          <button type="button" (click)="backToHall()">Back to hall</button>
+        }
+        <button type="button" class="list-toggle" (click)="experience.listMode.set(true)">List view</button>
+      </div>
+
+      @if (hoveredRoom(); as room) {
+        <button type="button" class="hover-card" (click)="enter(room.id)">
+          <p class="eyebrow">{{ room.chapter }}</p>
+          <h2>{{ labels[room.id] }}</h2>
+          <p>Enter the room</p>
+        </button>
+      } @else if (hovered(); as project) {
+        <button type="button" class="hover-card" (click)="open(project.slug)">
+          <p class="eyebrow">{{ labels[project.category] }}</p>
+          <h2>{{ project.shortTitle }}</h2>
+          <p>{{ project.summary }}</p>
         </button>
       }
-      <button type="button" class="list-toggle" (click)="experience.listMode.set(true)">List view</button>
-    </div>
 
-    @if (hovered(); as project) {
-      <button type="button" class="hover-card" (click)="open(project.slug)">
-        <p class="eyebrow">{{ labels[project.category] }}</p>
-        <h2>{{ project.shortTitle }}</h2>
-        <p>{{ project.summary }}</p>
-      </button>
-    }
-
-    <div class="strip">
-      @for (project of zoneProjects(); track project.slug) {
-        <a [routerLink]="['/projects', project.slug]">{{ project.shortTitle }}</a>
-      }
+      <div class="strip">
+        @if (experience.zone() === 'hall') {
+          @for (room of rooms; track room.id) {
+            <button type="button" (click)="enter(room.id)">{{ room.chapter }} {{ room.label }}</button>
+          }
+        } @else {
+          @for (project of roomProjects(); track project.slug) {
+            <a [routerLink]="['/projects', project.slug]">{{ project.shortTitle }}</a>
+          }
+        }
+      </div>
     </div>
-  </div>
+  }
 </section>

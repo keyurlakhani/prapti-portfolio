@@ -1,13 +1,15 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { ProjectCategory } from '../data/projects';
 
-export type AtelierZone = 'overview' | ProjectCategory;
+export type AtelierZone = 'hall' | ProjectCategory;
 
 @Injectable({ providedIn: 'root' })
 export class Experience {
-  readonly loaded = signal(this.readLoaded());
-  readonly zone = signal<AtelierZone>('overview');
+  readonly loaded = signal(this.readFlag('pg-atelier-loaded'));
+  readonly started = signal(this.readFlag('pg-atelier-started'));
+  readonly zone = signal<AtelierZone>('hall');
   readonly hoveredSlug = signal<string | null>(null);
+  readonly hoveredRoom = signal<ProjectCategory | null>(null);
   readonly listMode = signal(false);
 
   readonly reducedMotion = signal(this.detectReducedMotion());
@@ -20,28 +22,56 @@ export class Experience {
 
   markLoaded(): void {
     this.loaded.set(true);
-    try {
-      sessionStorage.setItem('pg-atelier-loaded', '1');
-    } catch {
-      // Ignore private-mode storage failures.
-    }
+    this.writeFlag('pg-atelier-loaded');
   }
 
-  private readLoaded(): boolean {
-    try {
-      return sessionStorage.getItem('pg-atelier-loaded') === '1';
-    } catch {
-      return false;
-    }
+  startExperience(): void {
+    this.started.set(true);
+    this.zone.set('hall');
+    this.hoveredRoom.set(null);
+    this.hoveredSlug.set(null);
+    this.writeFlag('pg-atelier-started');
+  }
+
+  enterRoom(room: ProjectCategory): void {
+    this.zone.set(room);
+    this.hoveredRoom.set(null);
+    this.hoveredSlug.set(null);
+  }
+
+  returnToHall(): void {
+    this.zone.set('hall');
+    this.hoveredRoom.set(null);
+    this.hoveredSlug.set(null);
   }
 
   setZone(zone: AtelierZone): void {
-    this.zone.set(zone);
+    if (zone === 'hall') {
+      this.returnToHall();
+      return;
+    }
+    this.enterRoom(zone);
   }
 
   refreshViewport(): void {
     this.reducedMotion.set(this.detectReducedMotion());
     this.compact.set(this.detectCompact());
+  }
+
+  private readFlag(key: string): boolean {
+    try {
+      return sessionStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  private writeFlag(key: string): void {
+    try {
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // Ignore private-mode storage failures.
+    }
   }
 
   private detectReducedMotion(): boolean {
