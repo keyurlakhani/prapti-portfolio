@@ -278,3 +278,13 @@ export function projectBySlug(slug: string): Project | undefined {
 export function projectsByCategory(category: ProjectCategory): Project[] {
   return PROJECTS.filter((project) => project.category === category);
 }
+
+export type AtelierRoom = 'fashion' | 'marketing';
+
+export function roomForCategory(category: ProjectCategory): AtelierRoom {
+  return category === 'marketing' || category === 'product' ? 'marketing' : 'fashion';
+}
+
+export function projectsByRoom(room: AtelierRoom): Project[] {
+  return PROJECTS.filter((project) => roomForCategory(project.category) === room);
+}

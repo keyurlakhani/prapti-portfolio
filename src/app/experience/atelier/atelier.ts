@@ -1,8 +1,7 @@
 import { Component, computed, inject, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NgtCanvas } from 'angular-three/dom';
-import { PROJECTS, projectBySlug } from '../../data/projects';
-import { SITE } from '../../data/site';
+import { CATEGORY_LABELS, PROJECTS, projectBySlug, roomForCategory } from '../../data/projects';
 import { AtelierRoom, Experience, ROOM_LABELS } from '../../services/experience';
 import { ROOM_DOORS } from '../scene/atelier-layout';
 import { AtelierScene } from '../scene/atelier-scene';
@@ -18,8 +17,8 @@ export class Atelier implements OnInit, OnDestroy {
   private readonly router = inject(Router);
 
   readonly labels = ROOM_LABELS;
+  readonly categoryLabels = CATEGORY_LABELS;
   readonly rooms = ROOM_DOORS;
-  readonly site = SITE;
   readonly camera = computed(() => ({
     position: [0, 1.72, 6.15] as [number, number, number],
     fov: this.experience.compact() ? 74 : 58,
@@ -45,10 +44,10 @@ export class Atelier implements OnInit, OnDestroy {
 
   readonly roomProjects = computed(() => {
     const zone = this.experience.zone();
-    if (zone === 'hall' || zone === 'about') {
+    if (zone === 'hall') {
       return [];
     }
-    return PROJECTS.filter((project) => project.category === zone);
+    return PROJECTS.filter((project) => roomForCategory(project.category) === zone);
   });
 
   ngOnInit(): void {

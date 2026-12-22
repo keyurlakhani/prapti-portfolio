@@ -1,17 +1,14 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { ProjectCategory } from '../data/projects';
+import { AtelierRoom } from '../data/projects';
 
-export type AtelierRoom = ProjectCategory | 'about';
+export type { AtelierRoom };
 export type AtelierZone = 'hall' | AtelierRoom;
 
-export const ROOM_CYCLE: AtelierRoom[] = ['fashion', 'forecasting', 'product', 'about', 'marketing'];
+export const ROOM_CYCLE: AtelierRoom[] = ['fashion', 'marketing'];
 
 export const ROOM_LABELS: Record<AtelierRoom, string> = {
   fashion: 'Fashion Design',
   marketing: 'Direct & Digital Marketing',
-  product: 'Product Development',
-  forecasting: 'Fashion Forecasting',
-  about: 'About Prapti',
 };
 
 @Injectable({ providedIn: 'root' })

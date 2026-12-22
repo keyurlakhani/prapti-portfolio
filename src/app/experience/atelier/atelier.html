@@ -33,11 +33,7 @@
         @if (activeRoom(); as room) {
           <p class="eyebrow">{{ room.chapter }}</p>
           <h1>{{ labels[room.id] }}</h1>
-          @if (room.id === 'about') {
-            <p>{{ touch() ? 'Use the room buttons to enter another room.' : 'Move to either edge to enter another room.' }}</p>
-          } @else {
-            <p>{{ touch() ? 'Tap a work to open it, or use the room buttons to move.' : 'Hover a work, or move to the edge to change rooms.' }}</p>
-          }
+          <p>{{ touch() ? 'Tap a work to open it, or use the room buttons to move.' : 'Hover a work, or move to the edge to change rooms.' }}</p>
         } @else {
           <p class="eyebrow">The hall</p>
           <h1>Choose a room</h1>
@@ -60,20 +56,10 @@
         </button>
       } @else if (hovered(); as project) {
         <button type="button" class="hover-card" (click)="open(project.slug)">
-          <p class="eyebrow">{{ labels[project.category] }}</p>
+          <p class="eyebrow">{{ categoryLabels[project.category] }}</p>
           <h2>{{ project.shortTitle }}</h2>
           <p>{{ project.summary }}</p>
         </button>
-      } @else if (experience.zone() === 'about') {
-        <aside class="about-card">
-          <p class="eyebrow">About</p>
-          <h2>Prapti Golakiya</h2>
-          <p>{{ site.about[0] }}</p>
-          <div class="about-links">
-            <a routerLink="/about">Full profile</a>
-            <a [href]="'mailto:' + site.email">{{ site.email }}</a>
-          </div>
-        </aside>
       }
 
       <div class="strip">
@@ -81,10 +67,6 @@
           @for (room of rooms; track room.id) {
             <button type="button" (click)="enter(room.id)">{{ room.chapter }} {{ room.label }}</button>
           }
-        } @else if (experience.zone() === 'about') {
-          <a routerLink="/about">About page</a>
-          <a [href]="site.instagram" target="_blank" rel="noreferrer">Instagram</a>
-          <a [href]="site.linkedin" target="_blank" rel="noreferrer">LinkedIn</a>
         } @else {
           @for (project of roomProjects(); track project.slug) {
             <a [routerLink]="['/projects', project.slug]">{{ project.shortTitle }}</a>

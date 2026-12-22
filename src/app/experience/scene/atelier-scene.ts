@@ -17,8 +17,7 @@ import {
 import { NgtpBloom, NgtpEffectComposer, NgtpVignette } from 'angular-three-postprocessing';
 import { gsap } from 'gsap';
 import * as THREE from 'three';
-import { PROJECTS, Project, ProjectCategory, projectsByCategory } from '../../data/projects';
-import { SITE } from '../../data/site';
+import { PROJECTS, Project, projectsByRoom } from '../../data/projects';
 import { AtelierRoom, Experience } from '../../services/experience';
 import { CAMERA_SHOTS, ROOM_DOORS, buildAtelierArchitecture } from './atelier-layout';
 
@@ -26,7 +25,7 @@ extend(THREE);
 
 interface FramePlacement {
   project: Project;
-  room: ProjectCategory;
+  room: AtelierRoom;
   position: [number, number, number];
   rotation: [number, number, number];
   size: [number, number];
@@ -42,7 +41,6 @@ interface FramePlacement {
 export class AtelierScene {
   readonly Math = Math;
   readonly doors = ROOM_DOORS;
-  readonly aboutPortrait = SITE.aboutPortrait;
   readonly experience = inject(Experience);
   private readonly store = injectStore();
   private readonly router = inject(Router);
@@ -61,10 +59,8 @@ export class AtelierScene {
 
   readonly textures = loaderResource(
     () => THREE.TextureLoader,
-    (): Record<string, string> => ({
-      ...Object.fromEntries(PROJECTS.map((project) => [project.slug, project.cover])),
-      about: SITE.aboutPortrait,
-    }),
+    (): Record<string, string> =>
+      Object.fromEntries(PROJECTS.map((project) => [project.slug, project.cover])),
     {
       onLoad: (maps) => {
         Object.values(maps).forEach((texture) => {
@@ -136,7 +132,7 @@ export class AtelierScene {
     return this.experience.started() && this.experience.zone() === 'hall';
   }
 
-  canOpenWorks(room: ProjectCategory): boolean {
+  canOpenWorks(room: AtelierRoom): boolean {
     return this.experience.started() && this.experience.zone() === room;
   }
 
@@ -242,35 +238,21 @@ export class AtelierScene {
   }
 
   private buildFrames(): FramePlacement[] {
-    const fashion = projectsByCategory('fashion').map((project, index) => ({
+    const fashion = projectsByRoom('fashion').map((project, index) => ({
       project,
       room: 'fashion' as const,
-      position: [-5.85 + index * 1.12, 1.82, -12.12] as [number, number, number],
+      position: [-6.05 + index * 1.05, 1.82, -12.12] as [number, number, number],
       rotation: [0, 0, 0] as [number, number, number],
-      size: [0.96, 1.34] as [number, number],
+      size: [0.9, 1.28] as [number, number],
     }));
-    const forecasting = projectsByCategory('forecasting').map((project, index) => ({
-      project,
-      room: 'forecasting' as const,
-      position: [3.15 + index * 1.85, 1.85, -12.12] as [number, number, number],
-      rotation: [0, 0, 0] as [number, number, number],
-      size: [1.42, 1.9] as [number, number],
-    }));
-    const marketing = projectsByCategory('marketing').map((project, index) => ({
+    const marketing = projectsByRoom('marketing').map((project, index) => ({
       project,
       room: 'marketing' as const,
-      position: [-13.92, 1.82, -4.25 + index * 1.6] as [number, number, number],
-      rotation: [0, Math.PI / 2, 0] as [number, number, number],
-      size: [1.28, 1.74] as [number, number],
+      position: [1.15 + index * 1.15, 1.84, -12.12] as [number, number, number],
+      rotation: [0, 0, 0] as [number, number, number],
+      size: [0.98, 1.38] as [number, number],
     }));
-    const product = projectsByCategory('product').map((project) => ({
-      project,
-      room: 'product' as const,
-      position: [13.92, 1.88, -1.85] as [number, number, number],
-      rotation: [0, -Math.PI / 2, 0] as [number, number, number],
-      size: [1.7, 2.2] as [number, number],
-    }));
-    return [...fashion, ...marketing, ...product, ...forecasting];
+    return [...fashion, ...marketing];
   }
 
   private createDust(): THREE.Points {
