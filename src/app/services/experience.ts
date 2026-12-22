@@ -25,6 +25,7 @@ export class Experience {
   readonly webgl = signal(this.detectWebgl());
   readonly compact = signal(this.detectCompact());
   readonly coarsePointer = signal(this.detectCoarsePointer());
+  readonly viewport = signal(this.readViewport());
 
   readonly useAtelier = computed(
     () => this.webgl() && !this.reducedMotion() && !this.listMode(),
@@ -74,10 +75,36 @@ export class Experience {
     return ROOM_CYCLE[next];
   }
 
+  navigateBySwipe(direction: -1 | 1): void {
+    if (!this.started() || this.listMode()) {
+      return;
+    }
+    if (this.zone() === 'hall') {
+      this.enterRoom(direction < 0 ? 'fashion' : 'marketing');
+      return;
+    }
+    this.enterRoom(this.adjacentRoom(direction));
+  }
+
   refreshViewport(): void {
     this.reducedMotion.set(this.detectReducedMotion());
     this.compact.set(this.detectCompact());
     this.coarsePointer.set(this.detectCoarsePointer());
+    this.viewport.set(this.readViewport());
+  }
+
+  fov(): number {
+    const { width, aspect } = this.viewport();
+    if (width < 860) {
+      return aspect < 0.85 ? 88 : 76;
+    }
+    if (aspect < 1.15) {
+      return 70;
+    }
+    if (aspect > 1.9) {
+      return 58;
+    }
+    return 64;
   }
 
   private readFlag(key: string): boolean {
@@ -100,12 +127,20 @@ export class Experience {
     return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  private readViewport(): { width: number; height: number; aspect: number } {
+    if (typeof window === 'undefined') {
+      return { width: 1440, height: 900, aspect: 1.6 };
+    }
+    const width = window.visualViewport?.width ?? window.innerWidth;
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    return { width, height, aspect: width / Math.max(height, 1) };
+  }
+
   private detectCompact(): boolean {
     if (typeof window === 'undefined') {
       return false;
     }
-    const width = window.visualViewport?.width ?? window.innerWidth;
-    return width < 860;
+    return this.readViewport().width < 860;
   }
 
   private detectCoarsePointer(): boolean {

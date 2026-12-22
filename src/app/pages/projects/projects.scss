@@ -44,7 +44,7 @@
 
 .card img {
   width: 100%;
-  height: 42vh;
+  height: min(42vh, 42dvh);
   object-fit: cover;
 }
 
@@ -60,5 +60,21 @@
 @media (max-width: 860px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: min(48vh, 48dvh);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

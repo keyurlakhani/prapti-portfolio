@@ -46,4 +46,21 @@ nav a:hover {
   .brand span {
     display: none;
   }
+
+  nav {
+    gap: 0.9rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .header {
+    padding-left: 4.5vw;
+    padding-right: 4.5vw;
+  }
+
+  nav {
+    gap: 0.7rem;
+    letter-spacing: 0.12em;
+  }
 }

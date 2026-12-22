@@ -1,7 +1,9 @@
 <section
   class="atelier"
   (pointermove)="onPointerMove($event)"
-  (touchmove)="onTouchMove($event)"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+  (touchcancel)="onTouchEnd($event)"
 >
   <ngt-canvas
     class="canvas"
@@ -19,9 +21,9 @@
       <h1>Walk the<br />atelier</h1>
       <p class="lede">
         @if (touch()) {
-          Drag to look around, then tap a doorway to enter.
+          Drag to look, swipe with two fingers to change rooms, then tap a doorway to enter.
         } @else {
-          Move through the hall, look into a room, then step inside.
+          Look with the mouse, swipe with two fingers, or step into a room.
         }
       </p>
       <button type="button" class="start-btn" (click)="start()">Start the experience</button>
@@ -33,11 +35,11 @@
         @if (activeRoom(); as room) {
           <p class="eyebrow">{{ room.chapter }}</p>
           <h1>{{ labels[room.id] }}</h1>
-          <p>{{ touch() ? 'Tap a work to open it, or use the room buttons to move.' : 'Hover a work, or move to the edge to change rooms.' }}</p>
+          <p>{{ touch() ? 'Tap a work to open it, or swipe with two fingers to change rooms.' : 'Hover a work, move to the edge, or swipe with two fingers to change rooms.' }}</p>
         } @else {
           <p class="eyebrow">The hall</p>
           <h1>Choose a room</h1>
-          <p>{{ touch() ? 'Drag to look, then tap a doorway to enter.' : 'Look with the mouse, then linger on a doorway to enter.' }}</p>
+          <p>{{ touch() ? 'Drag to look, swipe with two fingers, then tap a doorway to enter.' : 'Look with the mouse, swipe with two fingers, then linger on a doorway to enter.' }}</p>
         }
       </div>
 

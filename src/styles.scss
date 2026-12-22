@@ -79,3 +79,10 @@ h3 {
     padding: calc(6.5rem + env(safe-area-inset-top)) 5vw calc(4rem + env(safe-area-inset-bottom));
   }
 }
+
+@media (max-width: 520px) {
+  .page {
+    padding-left: 4.5vw;
+    padding-right: 4.5vw;
+  }
+}

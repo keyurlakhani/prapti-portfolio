@@ -48,6 +48,7 @@ export class AtelierScene {
   private readonly lookAt = CAMERA_SHOTS.hall.lookAt.clone();
   private readonly lookTarget = CAMERA_SHOTS.hall.lookAt.clone();
   private flying = false;
+  private currentZone: keyof typeof CAMERA_SHOTS = 'hall';
   private hoverRoomSince = 0;
   private edgeDir: -1 | 0 | 1 = 0;
   private edgeSince = 0;
@@ -79,8 +80,20 @@ export class AtelierScene {
       this.flyTo(zone);
     });
 
+    effect(() => {
+      this.experience.viewport();
+      if (this.flying) {
+        return;
+      }
+      const zone = this.experience.started() ? this.experience.zone() : 'hall';
+      const shot = this.shotFor(zone);
+      this.cameraPos.copy(shot.position);
+      this.lookTarget.copy(shot.lookAt);
+    });
+
     beforeRender(() => {
       const camera = this.store.camera();
+      this.applyFov(camera);
       this.applyMouseLook();
       this.maybeSwitchRooms();
       camera.position.copy(this.cameraPos);
@@ -138,8 +151,41 @@ export class AtelierScene {
     return this.experience.started() && this.experience.zone() === room;
   }
 
-  private flyTo(zone: keyof typeof CAMERA_SHOTS): void {
+  private shotFor(zone: keyof typeof CAMERA_SHOTS) {
     const shot = CAMERA_SHOTS[zone];
+    if (!this.experience.compact()) {
+      return shot;
+    }
+    const position = shot.position.clone();
+    const lookAt = shot.lookAt.clone();
+    if (zone === 'hall') {
+      return { position, lookAt };
+    }
+    if (zone === 'fashion') {
+      position.x = -3.46;
+      lookAt.x = -3.46;
+    } else if (zone === 'marketing') {
+      position.x = 3.46;
+      lookAt.x = 3.46;
+    }
+    return { position, lookAt };
+  }
+
+  private applyFov(camera: THREE.Camera): void {
+    if (!(camera instanceof THREE.PerspectiveCamera)) {
+      return;
+    }
+    const fov = this.experience.fov();
+    if (camera.fov === fov) {
+      return;
+    }
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+  }
+
+  private flyTo(zone: keyof typeof CAMERA_SHOTS): void {
+    this.currentZone = zone;
+    const shot = this.shotFor(zone);
     this.flying = true;
     this.hoverRoomSince = 0;
     this.edgeDir = 0;
@@ -155,6 +201,9 @@ export class AtelierScene {
       ease: 'power1.inOut',
       onComplete: () => {
         this.flying = false;
+        const settled = this.shotFor(this.currentZone);
+        this.cameraPos.copy(settled.position);
+        this.lookTarget.copy(settled.lookAt);
       },
     });
     gsap.to(this.lookTarget, {
@@ -171,7 +220,7 @@ export class AtelierScene {
       return;
     }
     const zone = this.experience.zone();
-    const shot = CAMERA_SHOTS[zone];
+    const shot = this.shotFor(zone);
     const pointer = this.experience.pointer();
     const yaw = zone === 'hall' ? 1.15 : 0.55;
     const pitch = zone === 'hall' ? 0.38 : 0.22;
@@ -240,21 +289,35 @@ export class AtelierScene {
   }
 
   private buildFrames(): FramePlacement[] {
-    const fashion = projectsByRoom('fashion').map((project, index) => ({
-      project,
-      room: 'fashion' as const,
-      position: [-5.85 + index * 0.8, 2.18, -12.12] as [number, number, number],
-      rotation: [0, 0, 0] as [number, number, number],
-      size: [0.68, 0.96] as [number, number],
-    }));
-    const marketing = projectsByRoom('marketing').map((project, index) => ({
-      project,
-      room: 'marketing' as const,
-      position: [1.55 + index * 0.96, 2.2, -12.12] as [number, number, number],
-      rotation: [0, 0, 0] as [number, number, number],
-      size: [0.8, 1.12] as [number, number],
-    }));
-    return [...fashion, ...marketing];
+    return [
+      ...this.hangWall(projectsByRoom('fashion'), 'fashion', 3, -3.46, 2.88, 1.16, 1.36, [0.78, 1.06]),
+      ...this.hangWall(projectsByRoom('marketing'), 'marketing', 3, 3.46, 2.92, 1.24, 1.44, [0.86, 1.14]),
+    ];
+  }
+
+  private hangWall(
+    projects: Project[],
+    room: AtelierRoom,
+    columns: number,
+    centerX: number,
+    topY: number,
+    pitchX: number,
+    pitchY: number,
+    size: [number, number],
+  ): FramePlacement[] {
+    return projects.map((project, index) => {
+      const row = Math.floor(index / columns);
+      const column = index % columns;
+      const rowCount = Math.min(columns, projects.length - row * columns);
+      const rowWidth = (rowCount - 1) * pitchX;
+      return {
+        project,
+        room,
+        position: [centerX - rowWidth / 2 + column * pitchX, topY - row * pitchY, -12.12],
+        rotation: [0, 0, 0],
+        size,
+      };
+    });
   }
 
   private createDust(): THREE.Points {

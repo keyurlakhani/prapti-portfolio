@@ -89,9 +89,9 @@
 }
 
 .intro h1 {
-  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-size: clamp(1.45rem, 2.8vw, 2.6rem);
   margin: 0.3rem 0;
-  max-width: 12rem;
+  max-width: min(16rem, 72vw);
 }
 
 .intro p:last-child {
@@ -160,22 +160,38 @@
   touch-action: pan-x;
 }
 
+@media (max-width: 1100px) {
+  .intro h1 {
+    max-width: min(18rem, 78vw);
+  }
+}
+
 @media (max-width: 860px) {
   .start {
     padding: calc(5.5rem + env(safe-area-inset-top)) 1.4rem calc(2rem + env(safe-area-inset-bottom));
   }
 
   .start h1 {
-    font-size: clamp(2.8rem, 16vw, 4.4rem);
+    font-size: clamp(2.6rem, 14vw, 4.4rem);
+  }
+
+  .lede {
+    max-width: 20rem;
+    font-size: 0.98rem;
   }
 
   .overlay {
-    padding-top: calc(5.4rem + env(safe-area-inset-top));
+    padding: calc(5.4rem + env(safe-area-inset-top)) 5vw calc(1.1rem + env(safe-area-inset-bottom));
   }
 
   .intro h1 {
     max-width: none;
-    font-size: 1.7rem;
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+  }
+
+  .intro p:last-child {
+    max-width: 22rem;
+    font-size: 0.92rem;
   }
 
   .zones {
@@ -194,5 +210,39 @@
   .strip button,
   .start-btn {
     min-height: 2.6rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .start h1 {
+    font-size: clamp(2.4rem, 16vw, 3.4rem);
+  }
+
+  .overlay {
+    padding-left: 4.5vw;
+    padding-right: 4.5vw;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .start {
+    padding: calc(4.4rem + env(safe-area-inset-top)) 6vw calc(1rem + env(safe-area-inset-bottom));
+    gap: 0.4rem;
+  }
+
+  .start h1 {
+    font-size: clamp(2.1rem, 8vh, 3.2rem);
+  }
+
+  .overlay {
+    padding-top: calc(4.2rem + env(safe-area-inset-top));
+  }
+
+  .intro h1 {
+    font-size: 1.35rem;
+  }
+
+  .hover-card {
+    bottom: calc(4.4rem + env(safe-area-inset-bottom));
   }
 }
