@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NgtCanvas } from 'angular-three/dom';
 import { PROJECTS, projectBySlug } from '../../data/projects';
@@ -13,13 +13,20 @@ import { AtelierScene } from '../scene/atelier-scene';
   templateUrl: './atelier.html',
   styleUrl: './atelier.scss',
 })
-export class Atelier {
+export class Atelier implements OnInit, OnDestroy {
   readonly experience = inject(Experience);
   private readonly router = inject(Router);
 
   readonly labels = ROOM_LABELS;
   readonly rooms = ROOM_DOORS;
   readonly site = SITE;
+  readonly camera = computed(() => ({
+    position: [0, 1.72, 6.15] as [number, number, number],
+    fov: this.experience.compact() ? 74 : 58,
+  }));
+  readonly dpr = computed((): [number, number] => (this.experience.compact() ? [1, 1.2] : [1, 1.6]));
+  readonly shadows = computed(() => !this.experience.compact());
+  readonly touch = computed(() => this.experience.compact() || this.experience.coarsePointer());
 
   readonly hovered = computed(() => {
     const slug = this.experience.hoveredSlug();
@@ -44,6 +51,14 @@ export class Atelier {
     return PROJECTS.filter((project) => project.category === zone);
   });
 
+  ngOnInit(): void {
+    document.documentElement.classList.add('atelier-lock');
+  }
+
+  ngOnDestroy(): void {
+    document.documentElement.classList.remove('atelier-lock');
+  }
+
   start(): void {
     this.experience.startExperience();
   }
@@ -61,10 +76,21 @@ export class Atelier {
   }
 
   onPointerMove(event: PointerEvent): void {
-    const target = event.currentTarget as HTMLElement;
+    this.updatePointer(event.currentTarget as HTMLElement, event.clientX, event.clientY);
+  }
+
+  onTouchMove(event: TouchEvent): void {
+    const touch = event.touches[0];
+    if (!touch) {
+      return;
+    }
+    this.updatePointer(event.currentTarget as HTMLElement, touch.clientX, touch.clientY);
+  }
+
+  private updatePointer(target: HTMLElement, clientX: number, clientY: number): void {
     const rect = target.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    const x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const y = -(((clientY - rect.top) / rect.height) * 2 - 1);
     this.experience.setPointer(x, y);
   }
 }

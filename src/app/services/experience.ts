@@ -27,9 +27,10 @@ export class Experience {
   readonly reducedMotion = signal(this.detectReducedMotion());
   readonly webgl = signal(this.detectWebgl());
   readonly compact = signal(this.detectCompact());
+  readonly coarsePointer = signal(this.detectCoarsePointer());
 
   readonly useAtelier = computed(
-    () => this.webgl() && !this.reducedMotion() && !this.compact() && !this.listMode(),
+    () => this.webgl() && !this.reducedMotion() && !this.listMode(),
   );
 
   markLoaded(): void {
@@ -79,6 +80,7 @@ export class Experience {
   refreshViewport(): void {
     this.reducedMotion.set(this.detectReducedMotion());
     this.compact.set(this.detectCompact());
+    this.coarsePointer.set(this.detectCoarsePointer());
   }
 
   private readFlag(key: string): boolean {
@@ -102,7 +104,15 @@ export class Experience {
   }
 
   private detectCompact(): boolean {
-    return typeof window !== 'undefined' && window.innerWidth < 860;
+    if (typeof window === 'undefined') {
+      return false;
+    }
+    const width = window.visualViewport?.width ?? window.innerWidth;
+    return width < 860;
+  }
+
+  private detectCoarsePointer(): boolean {
+    return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
   }
 
   private detectWebgl(): boolean {
@@ -111,7 +121,11 @@ export class Experience {
     }
     try {
       const canvas = document.createElement('canvas');
-      return Boolean(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+      return Boolean(
+        canvas.getContext('webgl2') ||
+          canvas.getContext('webgl') ||
+          canvas.getContext('experimental-webgl'),
+      );
     } catch {
       return false;
     }

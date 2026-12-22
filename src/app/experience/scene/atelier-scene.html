@@ -75,7 +75,9 @@
   }
 }
 
-<ngtp-effect-composer>
-  <ngtp-bloom [options]="{ intensity: 0.26, luminanceThreshold: 0.8, mipmapBlur: true }" />
-  <ngtp-vignette [options]="{ darkness: 0.56, offset: 0.28 }" />
-</ngtp-effect-composer>
+@if (!experience.compact()) {
+  <ngtp-effect-composer>
+    <ngtp-bloom [options]="{ intensity: 0.26, luminanceThreshold: 0.8, mipmapBlur: true }" />
+    <ngtp-vignette [options]="{ darkness: 0.56, offset: 0.28 }" />
+  </ngtp-effect-composer>
+}

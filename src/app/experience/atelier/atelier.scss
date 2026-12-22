@@ -1,8 +1,11 @@
 .atelier {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #120f0d;
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 .canvas,
@@ -11,6 +14,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 .start {
@@ -79,7 +83,7 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  padding: 6.5rem 4vw 1.5rem;
+  padding: calc(6.5rem + env(safe-area-inset-top)) 4vw calc(1.5rem + env(safe-area-inset-bottom));
   display: grid;
   grid-template-rows: auto 1fr auto;
 }
@@ -188,4 +192,44 @@
   gap: 0.5rem;
   overflow-x: auto;
   padding-bottom: 0.4rem;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+@media (max-width: 860px) {
+  .start {
+    padding: calc(5.5rem + env(safe-area-inset-top)) 1.4rem calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  .start h1 {
+    font-size: clamp(2.8rem, 16vw, 4.4rem);
+  }
+
+  .overlay {
+    padding-top: calc(5.4rem + env(safe-area-inset-top));
+  }
+
+  .intro h1 {
+    max-width: none;
+    font-size: 1.7rem;
+  }
+
+  .zones {
+    max-width: none;
+  }
+
+  .hover-card,
+  .about-card {
+    left: 5vw;
+    right: 5vw;
+    width: auto;
+    bottom: calc(5.8rem + env(safe-area-inset-bottom));
+  }
+
+  .zones button,
+  .strip a,
+  .strip button,
+  .start-btn {
+    min-height: 2.6rem;
+  }
 }

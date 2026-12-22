@@ -43,8 +43,8 @@ export class AtelierScene {
   readonly Math = Math;
   readonly doors = ROOM_DOORS;
   readonly aboutPortrait = SITE.aboutPortrait;
+  readonly experience = inject(Experience);
   private readonly store = injectStore();
-  private readonly experience = inject(Experience);
   private readonly router = inject(Router);
   private readonly cameraPos = CAMERA_SHOTS.hall.position.clone();
   private readonly lookAt = CAMERA_SHOTS.hall.lookAt.clone();
@@ -193,12 +193,20 @@ export class AtelierScene {
     const zone = this.experience.zone();
     const hovered = this.experience.hoveredRoom();
 
-    if (zone === 'hall' && hovered && this.hoverRoomSince && now - this.hoverRoomSince > 780) {
+    const touchNav = this.experience.compact() || this.experience.coarsePointer();
+
+    if (
+      !touchNav &&
+      zone === 'hall' &&
+      hovered &&
+      this.hoverRoomSince &&
+      now - this.hoverRoomSince > 780
+    ) {
       this.experience.enterRoom(hovered);
       return;
     }
 
-    if (zone === 'hall') {
+    if (zone === 'hall' || touchNav) {
       this.edgeDir = 0;
       return;
     }

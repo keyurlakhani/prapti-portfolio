@@ -4,8 +4,8 @@
   <section class="page list">
     <p class="eyebrow">Projects</p>
     <h1>The work, arranged by room.</h1>
-    @if (!experience.webgl() || experience.reducedMotion() || experience.compact()) {
-      <p class="note">A quieter list is shown for this screen or motion preference. Open this page on a larger screen to start the experience and enter the rooms.</p>
+    @if (!experience.webgl() || experience.reducedMotion()) {
+      <p class="note">A quieter list is shown because this browser is using reduced motion or cannot open the 3D rooms.</p>
     } @else if (experience.listMode()) {
       <button type="button" class="return-3d" (click)="experience.listMode.set(false)">
         Return to the atelier

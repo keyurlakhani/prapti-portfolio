@@ -1,9 +1,13 @@
-<section class="atelier" (pointermove)="onPointerMove($event)">
+<section
+  class="atelier"
+  (pointermove)="onPointerMove($event)"
+  (touchmove)="onTouchMove($event)"
+>
   <ngt-canvas
     class="canvas"
-    [camera]="{ position: [0, 1.72, 6.15], fov: 58 }"
-    [shadows]="true"
-    [dpr]="[1, 1.6]"
+    [camera]="camera()"
+    [shadows]="shadows()"
+    [dpr]="dpr()"
     (pointerMissed)="experience.hoveredSlug.set(null); experience.hoveredRoom.set(null)"
   >
     <app-atelier-scene *canvasContent />
@@ -13,7 +17,13 @@
     <div class="start">
       <p class="eyebrow">Prapti Golakiya presents</p>
       <h1>Walk the<br />atelier</h1>
-      <p class="lede">Move through the hall, look into a room, then step inside.</p>
+      <p class="lede">
+        @if (touch()) {
+          Drag to look around, then tap a doorway to enter.
+        } @else {
+          Move through the hall, look into a room, then step inside.
+        }
+      </p>
       <button type="button" class="start-btn" (click)="start()">Start the experience</button>
       <button type="button" class="list-toggle" (click)="experience.listMode.set(true)">View as list</button>
     </div>
@@ -24,14 +34,14 @@
           <p class="eyebrow">{{ room.chapter }}</p>
           <h1>{{ labels[room.id] }}</h1>
           @if (room.id === 'about') {
-            <p>Move to either edge to enter another room.</p>
+            <p>{{ touch() ? 'Use the room buttons to enter another room.' : 'Move to either edge to enter another room.' }}</p>
           } @else {
-            <p>Hover a work, or move to the edge to change rooms.</p>
+            <p>{{ touch() ? 'Tap a work to open it, or use the room buttons to move.' : 'Hover a work, or move to the edge to change rooms.' }}</p>
           }
         } @else {
           <p class="eyebrow">The hall</p>
           <h1>Choose a room</h1>
-          <p>Look with the mouse, then linger on a doorway to enter.</p>
+          <p>{{ touch() ? 'Drag to look, then tap a doorway to enter.' : 'Look with the mouse, then linger on a doorway to enter.' }}</p>
         }
       </div>
 
